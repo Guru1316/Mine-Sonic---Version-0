@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mine Sonic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="logo.png">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- ALERT TOAST CONTAINER -->
+<!-- <div id="toastStack" class="toast-stack"></div> -->
+
+<!-- EMERGENCY FULLSCREEN BANNER -->
+<div id="emergencyBanner" class="emergency-banner hidden">
+  <div class="emergency-banner__pulse"></div>
+  <span class="emergency-banner__icon">⚠</span>
+  <span id="emergencyBannerText">CRITICAL EVENT</span>
+  <button id="emergencyBannerClose" class="emergency-banner__close">✕</button>
+</div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" width="28" height="28"><path d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 12 L28 16.5 V25.5 L20 30 L12 25.5 V16.5 Z" fill="currentColor" opacity="0.85"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-text__name">MINE SONIC</span>
+        <span class="brand-text__tag">RISK INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-section-label">Operations</span>
+      <button class="nav-item active" data-route="dashboard">
+        <span class="nav-item__icon">▣</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-route="twin">
+        <span class="nav-item__icon">⬡</span><span>Digital Twin</span>
+      </button>
+      <button class="nav-item" data-route="workers">
+        <span class="nav-item__icon">◉</span><span>Workers</span>
+      </button>
+      <button class="nav-item" data-route="sensors">
+        <span class="nav-item__icon">≈</span><span>Sensors</span>
+      </button>
+
+      <span class="nav-section-label">Intelligence</span>
+      <button class="nav-item" data-route="predictions">
+        <span class="nav-item__icon">✦</span><span>AI Predictions</span>
+      </button>
+      <button class="nav-item" data-route="analytics">
+        <span class="nav-item__icon">▲</span><span>Analytics</span>
+      </button>
+
+      <span class="nav-section-label">Response</span>
+      <button class="nav-item" data-route="alerts">
+        <span class="nav-item__icon">⚑</span><span>Emergency Alerts</span>
+        <span class="nav-item__badge" id="navAlertBadge">0</span>
+      </button>
+      <button class="nav-item" data-route="incidents">
+        <span class="nav-item__icon">☰</span><span>Incident History</span>
+      </button>
+
+      <!-- <span class="nav-section-label">System</span>
+      <button class="nav-item" data-route="settings">
+        <span class="nav-item__icon">⚙</span><span>Settings</span>
+      </button> -->
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sys-health-mini">
+        <div class="sys-health-mini__ring" id="sysHealthRing">
+          <span id="sysHealthValue">98%</span>
+        </div>
+        <div class="sys-health-mini__text">
+          <span>System Health</span>
+          <small id="sysHealthLabel">Nominal</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar__menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+      <div class="topbar__project">
+        <span class="topbar__project-name">MINE SONIC</span>
+        <span class="topbar__project-site">Site: Karst Ridge Tunnel — Sector 7</span>
+      </div>
+
+      <div class="topbar__status-group">
+        <div class="status-chip" id="tunnelStatusChip">
+          <span class="status-chip__dot"></span>
+          <span class="status-chip__label">Tunnel Status</span>
+          <span class="status-chip__value" id="tunnelStatusValue">Stable</span>
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__dot ok"></span>
+          <span class="status-chip__label">Devices</span>
+          <span class="status-chip__value" id="devicesOnlineValue">142/150</span>
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__dot ok"></span>
+          <span class="status-chip__label">Active Workers</span>
+          <span class="status-chip__value" id="activeWorkersValue">25</span>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <div class="topbar__clock" id="topbarClock">
+          <span id="clockTime">00:00:00</span>
+          <small id="clockDate">—</small>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+
+        <!-- <div class="notif-wrap">
+          <button class="icon-btn" id="notifBtn" title="Notifications">
+            🔔
+            <span class="icon-btn__badge" id="notifCount">0</span>
+          </button>
+          <div class="notif-panel hidden" id="notifPanel">
+            <div class="notif-panel__head">
+              <span>Live Activity Feed</span>
+              <button id="notifClear">Clear</button>
+            </div>
+            <div class="notif-panel__list" id="notifList"></div>
+          </div>
+        </div> -->
+
+        <div class="profile-chip">
+          <div class="profile-chip__avatar">SC</div>
+          <div class="profile-chip__info">
+            <span>S. Carver</span>
+            <small>Shift Supervisor</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="content">
+      <!-- pages injected by JS -->
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
